@@ -1,0 +1,7 @@
+export function check(ok,msg){if(!ok)throw Object.assign(new Error(msg),{status:400});}
+export function cents(v,positive=false){const n=Number(v);check(v!==''&&v!==null&&Number.isFinite(n)&&n>=(positive?.01:0)&&n<=1e8&&Math.abs(n*100-Math.round(n*100))<.00001,'Enter a valid amount with at most two decimals.');return Math.round(n*100);}
+export function date(v){check(typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&!isNaN(Date.parse(v))&&new Date(v).toISOString().slice(0,10)===v,'Enter a valid date.');return v;}
+export function today(){return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());}
+export function project(b,t=today()){const paid=Number(b.paid_cents||0),remaining=Math.max(0,b.total_cents-paid),days=Math.round((Date.parse(b.due_date)-Date.parse(t))/86400000);return {...b,paid_cents:paid,remaining_cents:remaining,days,status:!remaining?'Paid':days<0?'Overdue':paid?'Part paid':'Unpaid',to_reserve_cents:Math.max(0,remaining-b.reserved_cents)};}
+export function remind(b,t){const p=project(b,t);return p.remaining_cents>0&&(p.days<=1||[3,7].includes(p.days));}
+export function validEndpoint(v){try{const u=new URL(v);return u.protocol==='https:'&&!u.port&&!u.username&&!u.password&&(u.hostname==='web.push.apple.com'||u.hostname.endsWith('.push.apple.com')||u.hostname==='fcm.googleapis.com'||u.hostname==='updates.push.services.mozilla.com');}catch{return false;}}

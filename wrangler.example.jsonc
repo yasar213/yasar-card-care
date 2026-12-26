@@ -1,0 +1,9 @@
+{
+ "name":"yasar-card-care-demo",
+ "main":"worker.mjs",
+ "compatibility_date":"2026-10-30",
+ "assets":{"directory":"./public","binding":"ASSETS","run_worker_first":true},
+ "d1_databases":[{"binding":"DB","database_name":"yasar-card-care","database_id":"REPLACE_ME"}],
+ "triggers":{"crons":["30 3 * * *"]},
+ "observability":{"enabled":false}
+}
